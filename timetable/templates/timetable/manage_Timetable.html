@@ -1,0 +1,53 @@
+<!-- templates/timetable/manage_timetable.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Timetable | Admin Panel</title>
+  <style>
+    body { background: #121212; color: #00aaff; font-family: Arial, sans-serif; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #00aaff; padding: 10px; }
+    th { background-color: #222; }
+    a.button {
+      background-color: #00aaff; color: black; padding: 6px 10px; border-radius: 4px; text-decoration: none; font-weight: bold;
+      margin-right: 5px;
+    }
+    a.button:hover { background-color: #0077cc; }
+  </style>
+</head>
+<body>
+  <h1>Manage Timetable</h1>
+  <p><a href="{% url 'generate_timetable' %}" class="button">Add New Entry</a> <a href="{% url 'admin_dashboard' %}" class="button">Back to Dashboard</a></p>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Subject</th>
+        <th>Location</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in entries %}
+      <tr>
+        <td>{{ entry.day }}</td>
+        <td>{{ entry.start_time }}</td>
+        <td>{{ entry.end_time }}</td>
+        <td>{{ entry.subject }}</td>
+        <td>{{ entry.location }}</td>
+        <td>
+          <a href="{% url 'edit_timetable_entry' entry.pk %}" class="button">Edit</a>
+          <a href="{% url 'delete_timetable_entry' entry.pk %}" class="button" style="background-color:#cc0000;">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No entries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

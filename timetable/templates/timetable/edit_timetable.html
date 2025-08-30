@@ -1,0 +1,26 @@
+<!-- templates/timetable/edit_timetable_entry.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Timetable Entry | Admin Panel</title>
+  <style>
+    body { background: #121212; color: #00aaff; font-family: Arial, sans-serif; padding: 20px; }
+    form { background: #1e1e1e; padding: 20px; border-radius: 8px; max-width: 400px; }
+    input, select { width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 4px; border: none; background: #333; color: #00aaff; }
+    button { background-color: #00aaff; border: none; padding: 10px 20px; color: black; cursor: pointer; font-weight: bold; border-radius: 4px; }
+    button:hover { background-color: #0077cc; }
+    a { color: #00aaff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Edit Timetable Entry</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Changes</button>
+  </form>
+  <p><a href="{% url 'manage_timetable' %}">Back to Manage Timetable</a></p>
+</body>
+</html>
+ 

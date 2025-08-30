@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Timetable</title>
+</head>
+<body>
+    <h1>College Timetable</h1>
+    {% if entries %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Subject</th>
+            <th>Teacher</th>
+        </tr>
+        {% for entry in entries %}
+        <tr>
+            <td>{{ entry.day }}</td>
+            <td>{{ entry.start_time }}</td>
+            <td>{{ entry.end_time }}</td>
+            <td>{{ entry.subject.name }}</td>
+            <td>{{ entry.teacher.name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No timetable entries found.</p>
+    {% endif %}
+</body>
+</html>

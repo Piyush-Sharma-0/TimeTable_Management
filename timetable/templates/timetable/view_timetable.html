@@ -1,0 +1,75 @@
+<!-- templates/timetable/view_timetable.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Timetable | Timetable Management</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #00aaff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    th, td {
+      border: 1px solid #00aaff;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #222;
+    }
+    a.button {
+      background-color: #00aaff;
+      color: black;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    a.button:hover {
+      background-color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your Timetable</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Subject</th>
+        <th>Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in entries %}
+      <tr>
+        <td>{{ entry.day }}</td>
+        <td>{{ entry.start_time }}</td>
+        <td>{{ entry.end_time }}</td>
+        <td>{{ entry.subject }}</td>
+        <td>{{ entry.location }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No timetable entries found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{% url 'logout' %}" class="button">Logout</a>
+</body>
+</html>

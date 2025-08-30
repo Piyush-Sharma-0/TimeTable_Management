@@ -1,0 +1,32 @@
+<!-- templates/timetable/delete_timetable_entry.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delete Timetable Entry | Admin Panel</title>
+  <style>
+    body { background: #121212; color: #00aaff; font-family: Arial, sans-serif; padding: 20px; }
+    .confirm-box {
+      background: #1e1e1e; padding: 20px; border-radius: 8px; max-width: 400px;
+      text-align: center;
+    }
+    button, a.button {
+      background-color: #cc0000; border: none; padding: 10px 20px; color: black;
+      cursor: pointer; font-weight: bold; border-radius: 4px; text-decoration: none; margin: 10px;
+    }
+    button:hover, a.button:hover { background-color: #990000; }
+  </style>
+</head>
+<body>
+  <div class="confirm-box">
+    <h1>Delete Timetable Entry?</h1>
+    <p>Are you sure you want to delete the entry:</p>
+    <p><strong>{{ entry }}</strong></p>
+    <form method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit">Yes, Delete</button>
+    </form>
+    <a href="{% url 'manage_timetable' %}" class="button">Cancel</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!-- templates/registration/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Timetable Management</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #00aaff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #00aaff;
+    }
+    input[type="text"],
+    input[type="password"] {
+      display: block;
+      width: 250px;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #333;
+      border: none;
+      color: #00aaff;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #00aaff;
+      border: none;
+      padding: 10px 20px;
+      color: black;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <h2>Login</h2>
+    {{ form.as_p }}
+    <button type="submit">Log in</button>
+  </form>
+</body>
+</html>
